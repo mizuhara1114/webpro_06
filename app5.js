@@ -191,4 +191,11 @@ app.post("/keiyo2/update/:number", (req, res) => {
   console.log(station2);
   res.redirect('/keiyo2');
 });
+
+app.post("/keiyo2/delete/:number", (req, res) => {
+  const number = req.params.number;
+  station2.splice(number, 1);
+  res.redirect('/keiyo2');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
