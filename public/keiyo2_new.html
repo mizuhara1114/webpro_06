@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>新規登録</title>
+</head>
+<body>
+  <h2>駅の新規登録</h2>
+
+  <form action="/keiyo2" method="POST">
+    <input type="text" name="code" required>
+    <label>code:</label><br>
+
+    <input type="text" name="name" required>
+    <label>name:</label><br>
+
+    <input type="text" name="change">
+    <label>change:</label><br>
+
+    <input type="text" name="passengers" required>
+    <label>passengers:</label><br>
+
+    <input type="text" name="distance" required>
+    <label>distance:</label><br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/keiyo2">駅一覧に戻る</a>
+</body>
+</html>
