@@ -198,4 +198,59 @@ app.post("/keiyo2/delete/:number", (req, res) => {
   res.redirect('/keiyo2');
 });
 
+let artists = [
+  {name:"米津玄師", type:"ソロ", song:"Lemon"},
+  {name:"Official髭男dism", type:"バンド", song:"Pretender"},
+  {name:"King Gnu", type:"バンド", song:"白日"},
+  {name:"あいみょん", type:"ソロ", song:"マリーゴールド"},
+  {name:"back number", type:"バンド", song:"高嶺の花子さん"}
+];
+
+app.get("/artist", (req, res) => {
+  res.render('artist', {data: artists});
+});
+
+app.get("/artist/create", (req, res) => {
+  res.redirect('/public/artist_new.html');
+});
+
+app.get("/artist/:number", (req, res) => {
+  const number = req.params.number;
+  res.render('artist_detail', {
+    id: number,
+    data: artists[number]
+  });
+});
+
+app.post("/artist", (req, res) => {
+  artists.push({
+    name: req.body.name,
+    type: req.body.type,
+    song: req.body.song
+  });
+  res.redirect('/artist');
+});
+
+app.get("/artist/edit/:number", (req, res) => {
+  const number = req.params.number;
+  res.render('artist_edit', {
+    id: number,
+    data: artists[number]
+  });
+});
+
+app.post("/artist/update/:number", (req, res) => {
+  const number = req.params.number;
+  artists[number].name = req.body.name;
+  artists[number].type = req.body.type;
+  artists[number].song = req.body.song;
+  res.redirect('/artist');
+});
+
+app.post("/artist/delete/:number", (req, res) => {
+  const number = req.params.number;
+  artists.splice(number, 1);
+  res.redirect('/artist');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

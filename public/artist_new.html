@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>アーティスト新規登録</title>
+</head>
+<body>
+  <h2>アーティストの新規登録</h2>
+
+  <form action="/artist" method="POST">
+    <p>
+      アーティスト名：
+      <input type="text" name="name" required>
+    </p>
+
+    <p>
+      活動形態：
+      <input type="text" name="type" required>
+    </p>
+
+    <p>
+      代表曲：
+      <input type="text" name="song" required>
+    </p>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <p><a href="/artist">一覧に戻る</a></p>
+</body>
+</html>
