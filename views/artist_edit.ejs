@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>アーティスト編集</title>
+</head>
+<body>
+  <h2>アーティスト情報の編集</h2>
+
+  <form action="/artist/update/<%= id %>" method="POST">
+    <p>
+      アーティスト名：
+      <input type="text" name="name" value="<%= data.name %>" required>
+    </p>
+
+    <p>
+      活動形態：
+      <input type="text" name="type" value="<%= data.type %>" required>
+    </p>
+
+    <p>
+      代表曲：
+      <input type="text" name="song" value="<%= data.song %>" required>
+    </p>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <p><a href="/artist">一覧に戻る</a></p>
+</body>
+</html>
