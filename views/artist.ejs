@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>邦楽アーティスト一覧</title>
+</head>
+<body>
+  <h2>邦楽アーティスト一覧</h2>
+
+  <table border="1">
+    <tr>
+      <th>アーティスト名</th>
+      <th>活動形態</th>
+      <th>代表曲</th>
+    </tr>
+
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/artist/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.type %></td>
+        <td><%= row.song %></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+
+  <p><a href="/artist/create">新規登録</a></p>
+</body>
+</html>
