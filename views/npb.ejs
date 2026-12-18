@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>2026年NPB本塁打ランキング</title>
+</head>
+<body>
+  <h2>2026年NPB本塁打ランキング</h2>
+
+  <table border="1">
+    <tr>
+      <th>順位</th>
+      <th>選手名</th>
+      <th>所属球団</th>
+      <th>本塁打数</th>
+      <th>年度</th>
+    </tr>
+
+    <% let number = 0 %>
+    <% let rank = 1 %>
+    <% for (let row of data) { %>
+      <% if (number > 0 && row.homeruns != data[number - 1].homeruns) { %>
+        <% rank = number + 1 %>
+      <% } %>
+      <tr>
+        <td><%= rank %></td>
+        <td><a href="/npb/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.team %></td>
+        <td><%= row.homeruns %></td>
+        <td><%= row.year %></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+
+  <p><a href="/npb/create">新規登録</a></p>
+</body>
+</html>

@@ -266,4 +266,9 @@ let players = [
   {name:"細川成也", team:"中日", homeruns:25, year:2026}
 ];
 
+app.get("/npb", (req, res) => {
+  players.sort((a, b) => b.homeruns - a.homeruns);
+  res.render('npb', {data: players});
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
