@@ -271,4 +271,12 @@ app.get("/npb", (req, res) => {
   res.render('npb', {data: players});
 });
 
+app.get("/npb/:number", (req, res) => {
+  const number = req.params.number;
+  res.render('npb_detail', {
+    id: number,
+    data: players[number]
+  });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

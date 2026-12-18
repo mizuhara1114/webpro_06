@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手詳細</title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+
+  <table border="1">
+    <tr>
+      <th>選手名</th>
+      <td><%= data.name %></td>
+    </tr>
+    <tr>
+      <th>所属球団</th>
+      <td><%= data.team %></td>
+    </tr>
+    <tr>
+      <th>本塁打数</th>
+      <td><%= data.homeruns %>本</td>
+    </tr>
+    <tr>
+      <th>年度</th>
+      <td><%= data.year %>年</td>
+    </tr>
+  </table>
+
+  <p><a href="/npb/edit/<%= id %>">編集</a></p>
+
+  <form action="/npb/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除">
+  </form>
+
+  <p><a href="/npb">一覧に戻る</a></p>
+</body>
+</html>
