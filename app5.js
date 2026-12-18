@@ -199,7 +199,7 @@ app.post("/keiyo2/delete/:number", (req, res) => {
 });
 
 let artists = [
-  {name:"米津玄師", type:"ソロ", song:"Lemon"},
+  {name:"UNISON SQUARE GARDEN", type:"バンド", song:""},
   {name:"Official髭男dism", type:"バンド", song:"Pretender"},
   {name:"King Gnu", type:"バンド", song:"白日"},
   {name:"あいみょん", type:"ソロ", song:"マリーゴールド"},
@@ -252,5 +252,18 @@ app.post("/artist/delete/:number", (req, res) => {
   artists.splice(number, 1);
   res.redirect('/artist');
 });
+
+let players = [
+  {name:"栗原陵矢", team:"ソフトバンク", homeruns:40, year:2026},
+  {name:"佐藤輝明", team:"阪神", homeruns:39, year:2026},
+  {name:"山口航輝", team:"ロッテ", homeruns:38, year:2026},
+  {name:"森下翔太", team:"阪神", homeruns:35, year:2026},
+  {name:"レイエス", team:"日本ハム", homeruns:32, year:2026},
+  {name:"近藤健介", team:"ソフトバンク", homeruns:32, year:2026},
+  {name:"牧秀悟", team:"DeNA", homeruns:30, year:2026},
+  {name:"正木智也", team:"ソフトバンク", homeruns:28, year:2026},
+  {name:"ダルベック", team:"巨人", homeruns:25, year:2026},
+  {name:"細川成也", team:"中日", homeruns:25, year:2026}
+];
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
