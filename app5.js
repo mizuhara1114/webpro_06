@@ -271,12 +271,46 @@ app.get("/npb", (req, res) => {
   res.render('npb', {data: players});
 });
 
+app.get("/npb/create", (req, res) => {
+  res.redirect('/public/npb_new.html');
+});
+
 app.get("/npb/:number", (req, res) => {
   const number = req.params.number;
   res.render('npb_detail', {
     id: number,
     data: players[number]
   });
+});
+
+app.post("/npb", (req, res) => {
+  players.push({
+    name: req.body.name,
+    team: req.body.team,
+    homeruns: Number(req.body.homeruns),
+    year: Number(req.body.year)
+  });
+
+  res.redirect('/npb');
+});
+
+app.get("/npb/edit/:number", (req, res) => {
+  const number = req.params.number;
+  res.render('npb_edit', {
+    id: number,
+    data: players[number]
+  });
+});
+
+app.post("/npb/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  players[number].name = req.body.name;
+  players[number].team = req.body.team;
+  players[number].homeruns = Number(req.body.homeruns);
+  players[number].year = Number(req.body.year);
+
+  res.redirect('/npb');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

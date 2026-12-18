@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手情報の編集</title>
+</head>
+<body>
+  <h2>選手情報の編集</h2>
+
+  <form action="/npb/update/<%= id %>" method="POST">
+    <p>
+      選手名：
+      <input type="text" name="name" value="<%= data.name %>" required>
+    </p>
+
+    <p>
+      所属球団：
+      <input type="text" name="team" value="<%= data.team %>" required>
+    </p>
+
+    <p>
+      本塁打数：
+      <input type="number" name="homeruns" value="<%= data.homeruns %>" min="0" required>
+    </p>
+
+    <p>
+      年度：
+      <input type="number" name="year" value="<%= data.year %>" required>
+    </p>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <p><a href="/npb">一覧に戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手新規登録</title>
+</head>
+<body>
+  <h2>選手の新規登録</h2>
+
+  <form action="/npb" method="POST">
+    <p>
+      選手名：
+      <input type="text" name="name" required>
+    </p>
+
+    <p>
+      所属球団：
+      <input type="text" name="team" required>
+    </p>
+
+    <p>
+      本塁打数：
+      <input type="number" name="homeruns" min="0" required>
+    </p>
+
+    <p>
+     年度：
+     <input type="number" name="year" value="2026" required>
+    </p>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <p><a href="/npb">一覧に戻る</a></p>
+</body>
+</html>
