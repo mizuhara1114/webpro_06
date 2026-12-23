@@ -334,6 +334,10 @@ app.get("/food", (req, res) => {
   res.render('food', {data: foods});
 });
 
+app.get("/food/create", (req, res) => {
+  res.redirect('/public/food_new.html');
+});
+
 app.get("/food/:number", (req, res) => {
   const number = req.params.number;
   res.render('food_detail', {
@@ -341,4 +345,17 @@ app.get("/food/:number", (req, res) => {
     data: foods[number]
   });
 });
+
+
+app.post("/food", (req, res) => {
+  foods.push({
+    name: req.body.name,
+    genre: req.body.genre,
+    reason: req.body.reason,
+    rating: Number(req.body.rating)
+  });
+
+  res.redirect('/food');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
