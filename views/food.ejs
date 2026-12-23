@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>好きな料理一覧</title>
+</head>
+<body>
+  <h2>好きな料理一覧</h2>
+
+  <table border="1">
+    <tr>
+      <th>料理名</th>
+      <th>ジャンル</th>
+      <th>好きな理由</th>
+      <th>評価</th>
+    </tr>
+
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/food/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.genre %></td>
+        <td><%= row.reason %></td>
+        <td><%= row.rating %>/5</td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+
+  <p><a href="/food/create">新規登録</a></p>
+</body>
+</html>

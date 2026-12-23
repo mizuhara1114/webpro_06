@@ -322,4 +322,16 @@ app.post("/npb/delete/:number", (req, res) => {
   res.redirect('/npb');
 });
 
+let foods = [
+  {name:"ラーメン", genre:"中華", reason:"スープがおいしい", rating:5},
+  {name:"寿司", genre:"和食", reason:"新鮮な魚が好き", rating:5},
+  {name:"カレーライス", genre:"洋食", reason:"スパイスの風味が好き", rating:4},
+  {name:"ハンバーグ", genre:"洋食", reason:"肉汁がおいしい", rating:4},
+  {name:"餃子", genre:"中華", reason:"皮と具がおいしい", rating:5}
+];
+
+app.get("/food", (req, res) => {
+  res.render('food', {data: foods});
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
