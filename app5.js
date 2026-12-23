@@ -334,4 +334,11 @@ app.get("/food", (req, res) => {
   res.render('food', {data: foods});
 });
 
+app.get("/food/:number", (req, res) => {
+  const number = req.params.number;
+  res.render('food_detail', {
+    id: number,
+    data: foods[number]
+  });
+});
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
