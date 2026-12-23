@@ -358,4 +358,23 @@ app.post("/food", (req, res) => {
   res.redirect('/food');
 });
 
+app.get("/food/edit/:number", (req, res) => {
+  const number = req.params.number;
+  res.render('food_edit', {
+    id: number,
+    data: foods[number]
+  });
+});
+
+app.post("/food/update/:number", (req, res) => {
+  const number = req.params.number;
+
+  foods[number].name = req.body.name;
+  foods[number].genre = req.body.genre;
+  foods[number].reason = req.body.reason;
+  foods[number].rating = Number(req.body.rating);
+
+  res.redirect('/food');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

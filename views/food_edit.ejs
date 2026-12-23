@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>料理情報の編集</title>
+</head>
+<body>
+  <h2>料理情報の編集</h2>
+
+  <form action="/food/update/<%= id %>" method="POST">
+    <p>
+      料理名：
+      <input type="text" name="name" value="<%= data.name %>" required>
+    </p>
+
+    <p>
+      ジャンル：
+      <input type="text" name="genre" value="<%= data.genre %>" required>
+    </p>
+
+    <p>
+      好きな理由：
+      <input type="text" name="reason" value="<%= data.reason %>" required>
+    </p>
+
+    <p>
+      評価：
+      <input type="number" name="rating" value="<%= data.rating %>" min="1" max="5" required>
+    </p>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <p><a href="/food">一覧に戻る</a></p>
+</body>
+</html>
