@@ -377,4 +377,12 @@ app.post("/food/update/:number", (req, res) => {
   res.redirect('/food');
 });
 
+app.post("/food/delete/:number", (req, res) => {
+  const number = req.params.number;
+
+  foods.splice(number, 1);
+
+  res.redirect('/food');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
