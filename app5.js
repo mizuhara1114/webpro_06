@@ -313,4 +313,13 @@ app.post("/npb/update/:number", (req, res) => {
   res.redirect('/npb');
 });
 
+
+app.post("/npb/delete/:number", (req, res) => {
+  const number = req.params.number;
+
+  players.splice(number, 1);
+
+  res.redirect('/npb');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
