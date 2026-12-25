@@ -199,11 +199,11 @@ app.post("/keiyo2/delete/:number", (req, res) => {
 });
 
 let artists = [
-  {name:"UNISON SQUARE GARDEN", type:"バンド", song:""},
+  {name:"UNISON SQUARE GARDEN", type:"バンド", song:"シュガーソングとビターステップ"},
+  {name:"back number", type:"バンド", song:"高嶺の花子さん"},
+  {name:"galileo galilei", type:"バンド", song:"青い栞"},
+  {name:"サカナクション", type:"バンド", song:"新宝島"},
   {name:"Official髭男dism", type:"バンド", song:"Pretender"},
-  {name:"King Gnu", type:"バンド", song:"白日"},
-  {name:"あいみょん", type:"ソロ", song:"マリーゴールド"},
-  {name:"back number", type:"バンド", song:"高嶺の花子さん"}
 ];
 
 app.get("/artist", (req, res) => {
@@ -323,11 +323,11 @@ app.post("/npb/delete/:number", (req, res) => {
 });
 
 let foods = [
-  {name:"ラーメン", genre:"中華", reason:"スープがおいしい", rating:5},
-  {name:"寿司", genre:"和食", reason:"新鮮な魚が好き", rating:5},
-  {name:"カレーライス", genre:"洋食", reason:"スパイスの風味が好き", rating:4},
-  {name:"ハンバーグ", genre:"洋食", reason:"肉汁がおいしい", rating:4},
-  {name:"餃子", genre:"中華", reason:"皮と具がおいしい", rating:5}
+  {name:"ラーメン", genre:"日本料理", reason:"スープ、麺、具材どれをとっても美味しいため", rating:5},
+  {name:"うどん", genre:"日本料理", reason:"麺のコシ、香り高きつゆのおいしさが素晴らしいため", rating:5},
+  {name:"ガパオライス", genre:"タイ料理", reason:"スパイスの風味、程よい辛さがご飯と合うから", rating:5},
+  {name:"天津飯", genre:"日本料理", reason:"ご飯、あん（京風あん以外認めない）、ふわっとした卵の比率が素晴らしい", rating:5},
+  {name:"味噌汁", genre:"日本料理", reason:"味噌の強い塩味にあとから来る出汁の香りが素晴らしい", rating:5}
 ];
 
 app.get("/food", (req, res) => {
